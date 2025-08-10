@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Invisible Handcuffs: An Infographic on Platform Control</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F9FA;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .flowchart-step {
+            position: relative;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .flowchart-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #4BB3FD;
+            margin: 0.5rem 0;
+            transform: rotate(90deg);
+        }
+        @media (min-width: 768px) {
+            .flowchart-arrow {
+                transform: rotate(0deg);
+            }
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #027BCE;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 2rem auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center my-12">
+            <h1 class="text-4xl md:text-6xl font-black text-[#00487C] uppercase tracking-wider">The Invisible Handcuffs</h1>
+            <p class="text-xl md:text-2xl mt-4 text-[#027BCE]">How Digital Platforms Quietly Control Markets</p>
+            <p class="max-w-4xl mx-auto mt-4 text-gray-600">Digital marketplaces promise free and fair commerce, but a hidden "Architecture of Control" shapes user behavior, manipulates prices, and operates beyond traditional oversight. This infographic deconstructs the system.</p>
+        </header>
+
+        <main class="space-y-16">
+
+            <!-- Part 1: INAD Black Hole -->
+            <section id="vulnerability">
+                <h2 class="text-3xl font-bold text-center mb-8 text-[#00487C]">Part 1: The INAD Black Hole - A System of Externalized Risk</h2>
+                <p class="text-center max-w-3xl mx-auto mb-12 text-gray-600">The "Item Not As Described" (INAD) guarantee, meant to protect buyers, creates a structural flaw. It externalizes the financial risk of fraud onto sellers, prioritizing platform scalability over individual user security.</p>
+                <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                    <h3 class="text-xl font-bold text-center mb-6">The Seller's Journey Through an INAD Dispute</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-5 items-center gap-4">
+                        <div class="flowchart-step bg-blue-50 border border-blue-200"><span>1. Seller Lists Item with a "No Returns" Policy</span></div>
+                        <div class="flowchart-arrow"><span>&#8594;</span></div>
+                        <div class="flowchart-step bg-yellow-50 border border-yellow-300"><span>2. Buyer Files an "Item Not As Described" Claim</span></div>
+                        <div class="flowchart-arrow"><span>&#8594;</span></div>
+                        <div class="flowchart-step bg-red-100 border border-red-300">
+                            <div class="text-center">
+                                <p class="font-bold">3. Platform Overrides Policy</p>
+                                <p class="text-sm">Seller's "No Returns" policy is rendered moot. Seller is forced to accept return and pay for shipping.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-8">
+                        <div class="inline-block bg-red-600 text-white font-bold py-3 px-6 rounded-lg">OUTCOME: Seller suffers financial loss, while the platform maintains aggregate buyer trust.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Part 2: Compliance Cocktail -->
+            <section id="manipulation">
+                <h2 class="text-3xl font-bold text-center mb-8 text-[#00487C]">Part 2: The Compliance Cocktail - Price-Fixing by UX Design</h2>
+                <p class="text-center max-w-3xl mx-auto mb-12 text-gray-600">Platforms use "helpful" price suggestions as a powerful tool of behavioral engineering. By exploiting cognitive biases, they nudge sellers toward compliance, transforming a free market into a guided one.</p>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <h3 class="font-bold text-xl mb-2 text-[#027BCE]">1. Anchoring Bias</h3>
+                        <p class="mb-4 text-gray-600">The first number seen (the "anchor") heavily influences decision-making. The platform's opaque price suggestion becomes the seller's primary reference point.</p>
+                        <div class="chart-container h-64 max-h-[250px]"><canvas id="anchoringChart"></canvas></div>
+                        <p class="text-center text-sm mt-2 text-gray-500">A seller's price judgment is anchored to the platform's suggestion.</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <h3 class="font-bold text-xl mb-2 text-[#027BCE]">2. Loss Aversion</h3>
+                        <p class="mb-4 text-gray-600">The pain of a loss is twice as powerful as the pleasure of a gain. The anchor is framed as the "safe" price, making any deviation feel like a potential loss.</p>
+                         <div class="text-center space-y-4 py-8">
+                            <div class="font-bold text-red-500 p-2 border-2 border-red-500 rounded">Price High &rarr; Risk Losing Sale (PAIN)</div>
+                            <div class="font-bold text-green-600 p-2 bg-green-100 border-2 border-green-500 rounded">Accept Anchor &rarr; Safe, Quick Sale (RELIEF)</div>
+                            <div class="font-bold text-yellow-600 p-2 border-2 border-yellow-500 rounded">Price Low &rarr; Guaranteed Monetary Loss (PAIN)</div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <h3 class="font-bold text-xl mb-2 text-[#027BCE]">3. Social Proof</h3>
+                        <p class="mb-4 text-gray-600">People conform to the actions of others. The price suggestion implies, "This is what successful sellers are doing," creating a self-fulfilling prophecy.</p>
+                        <div class="text-center py-8">
+                             <div class="text-6xl text-blue-400">
+                                <span>&#128100;</span><span>&#128100;</span><span class="text-blue-600 font-bold">&#128100;</span><span>&#128100;</span>
+                            </div>
+                            <p class="font-bold mt-4">"Items like yours sold for $50"</p>
+                            <p class="text-gray-500">The more who accept the anchor, the more "correct" it seems.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- ✨ Gemini API Feature: Deconstruct the Nudge -->
+                <div class="bg-white rounded-lg shadow-lg p-6 md:p-8 border-2 border-[#027BCE]">
+                    <h3 class="text-xl font-bold text-center mb-2 text-[#00487C]">✨ Deconstruct the Nudge</h3>
+                    <p class="text-center text-gray-600 mb-6">See the "Compliance Cocktail" in action. Enter a product and your ideal price, and our AI will generate a platform-style nudge.</p>
+                    <div class="max-w-xl mx-auto">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label for="productName" class="block text-sm font-medium text-gray-700">Product Name</label>
+                                <input type="text" id="productName" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" placeholder="e.g., Vintage Leather Jacket">
+                            </div>
+                            <div>
+                                <label for="idealPrice" class="block text-sm font-medium text-gray-700">Your Ideal Price ($)</label>
+                                <input type="number" id="idealPrice" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" placeholder="e.g., 150">
+                            </div>
+                        </div>
+                        <button id="generateNudgeBtn" class="w-full bg-[#027BCE] text-white font-bold py-2 px-4 rounded-lg hover:bg-[#00487C] transition-colors">Generate Nudge</button>
+                        <div id="nudgeResult" class="mt-6 p-4 bg-gray-50 rounded-lg min-h-[100px] whitespace-pre-wrap"></div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Part 3: Algorithmic Collusion -->
+            <section id="collusion">
+                <h2 class="text-3xl font-bold text-center mb-8 text-[#00487C]">Part 3: The Engine Room - Tacit Algorithmic Collusion</h2>
+                <p class="text-center max-w-3xl mx-auto mb-12 text-gray-600">Beyond simple nudges, pricing algorithms can independently learn to collude, raising prices to anti-competitive levels without any human agreement. This creates a regulatory blind spot.</p>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <h3 class="font-bold text-xl mb-4 text-[#027BCE]">When AIs Learn to Collude</h3>
+                        <p class="text-gray-600 mb-4">Research shows pricing AIs in a simulated market consistently learn to set supracompetitive prices, higher than a normal competitive market, purely by trial and error to maximize profit.</p>
+                        <div class="chart-container"><canvas id="collusionChart"></canvas></div>
+                    </div>
+                     <div class="bg-white rounded-lg shadow-lg p-6">
+                        <h3 class="font-bold text-xl mb-4 text-[#027BCE]">The Antitrust Paradox</h3>
+                        <p class="text-gray-600 mb-4">Antitrust laws in the US and Canada require an "agreement" or "conspiracy" to prove price-fixing. Tacit algorithmic collusion achieves the same harmful outcome with no provable agreement.</p>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left">
+                                <thead class="bg-gray-100">
+                                    <tr>
+                                        <th class="p-3 font-semibold">Legal Standard</th>
+                                        <th class="p-3 font-semibold">Requirement</th>
+                                        <th class="p-3 font-semibold">Algorithmic Gap</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-t">
+                                        <td class="p-3">USA (Sherman Act)</td>
+                                        <td class="p-3">"Contract, combination, or conspiracy"</td>
+                                        <td class="p-3 text-red-600">No provable "agreement" exists.</td>
+                                    </tr>
+                                    <tr class="border-t">
+                                        <td class="p-3">Canada (Competition Act)</td>
+                                        <td class="p-3">"Conspire, agree or arrange"</td>
+                                        <td class="p-3 text-red-600">No meeting of minds to prove.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Part 4: Shadow System -->
+            <section id="shadow-system">
+                <h2 class="text-3xl font-bold text-center mb-8 text-[#00487C]">Part 4: The Shadow System - Unregulated Power</h2>
+                <p class="text-center max-w-3xl mx-auto mb-12 text-gray-600">Platforms operate with deep conflicts of interest and function as unregulated financial intermediaries, concentrating immense power without the accountability of traditional institutions.</p>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <h3 class="font-bold text-xl mb-4 text-[#027BCE]">Conflict: Volume over Value</h3>
+                        <p class="text-gray-600 mb-4">The platform is incentivized to maximize transaction *volume* (more fees, faster) rather than securing the best *value* for an individual seller. Lower, "quick sale" prices serve the platform's bottom line.</p>
+                        <div class="chart-container"><canvas id="volumeValueChart"></canvas></div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <h3 class="font-bold text-xl mb-4 text-[#027BCE]">The Shadow Escrow</h3>
+                        <p class="text-gray-600 mb-4">Platforms hold billions in user funds without the neutrality, oversight, or fiduciary duty required of regulated escrow services. This creates a massive, interest-free source of capital for the platform.</p>
+                        <div class="mt-6 flex flex-col space-y-4">
+                            <div class="p-4 border-2 border-red-400 bg-red-50 rounded-lg">
+                                <p class="font-bold text-red-700">Platform Held Funds</p>
+                                <ul class="list-disc list-inside text-sm text-red-600">
+                                    <li>Controlled by an interested party (the platform)</li>
+                                    <li>No interest paid to users on held funds</li>
+                                    <li>Governed by unilateral Terms of Service</li>
+                                    <li>No legal fiduciary duty to users</li>
+                                </ul>
+                            </div>
+                            <div class="p-4 border-2 border-green-500 bg-green-50 rounded-lg">
+                                <p class="font-bold text-green-700">Regulated Escrow Account</p>
+                                <ul class="list-disc list-inside text-sm text-green-600">
+                                    <li>Controlled by a neutral third party</li>
+                                    <li>Interest paid to parties as required by law</li>
+                                    <li>Governed by consumer protection laws</li>
+                                    <li>Legally enforceable fiduciary duty</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Part 5: Conclusion -->
+            <section id="conclusion">
+                <h2 class="text-3xl font-bold text-center mb-8 text-[#00487C]">Part 5: A Call for Digital Due Process</h2>
+                 <p class="text-center max-w-3xl mx-auto mb-12 text-gray-600">Reclaiming a fair and transparent market requires a new framework of accountability: the right to fair rules, transparent systems, and accountable intermediaries in the digital sphere.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-[#00487C] text-white rounded-lg shadow-lg p-6">
+                        <h3 class="font-bold text-xl mb-2 border-b-2 border-blue-300 pb-2">For Consumers</h3>
+                        <p>Cultivate skepticism. Question price suggestions and conduct independent research. Understand the biases being used.</p>
+                    </div>
+                    <div class="bg-[#027BCE] text-white rounded-lg shadow-lg p-6">
+                        <h3 class="font-bold text-xl mb-2 border-b-2 border-blue-300 pb-2">For Platforms</h3>
+                        <p>Embrace radical transparency. Disclose the methodology behind price suggestions. Assume fiduciary duties if holding funds.</p>
+                    </div>
+                    <div class="bg-[#4BB3FD] text-white rounded-lg shadow-lg p-6">
+                        <h3 class="font-bold text-xl mb-2 border-b-2 border-blue-200 pb-2">For Regulators</h3>
+                        <p>Reform antitrust law to focus on anti-competitive outcomes, not just agreements. Close financial regulation loopholes.</p>
+                    </div>
+                </div>
+                <!-- ✨ Gemini API Feature: Rewrite the Rules -->
+                <div class="bg-white rounded-lg shadow-lg p-6 md:p-8 border-2 border-[#027BCE] mt-8">
+                    <h3 class="text-xl font-bold text-center mb-2 text-[#00487C]">✨ Rewrite the Rules</h3>
+                    <p class="text-center text-gray-600 mb-6">What would a fairer system look like? Select a stakeholder to generate a new policy idea.</p>
+                    <div class="max-w-2xl mx-auto">
+                        <div class="flex flex-wrap justify-center gap-4 mb-6">
+                            <button class="stakeholder-btn bg-gray-200 hover:bg-[#00487C] hover:text-white font-bold py-2 px-4 rounded-lg transition-colors" data-stakeholder="Consumer">Consumer</button>
+                            <button class="stakeholder-btn bg-gray-200 hover:bg-[#027BCE] hover:text-white font-bold py-2 px-4 rounded-lg transition-colors" data-stakeholder="Platform">Platform</button>
+                            <button class="stakeholder-btn bg-gray-200 hover:bg-[#4BB3FD] hover:text-white font-bold py-2 px-4 rounded-lg transition-colors" data-stakeholder="Regulator">Regulator</button>
+                        </div>
+                        <div id="rulesResult" class="mt-6 p-4 bg-gray-50 rounded-lg min-h-[150px] whitespace-pre-wrap"></div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="text-center mt-16 py-8 border-t">
+            <p class="text-gray-500 text-sm">This infographic is based on the research report "The Invisible Handcuffs: How Algorithmic Nudges and Shadow Governance on Platforms Like eBay Subvert the Free Market."</p>
+            <p class="text-xs text-gray-400 mt-2">Confirmation: No SVG or Mermaid.js libraries were used in the creation of this document. All visualizations are rendered using Chart.js on a Canvas element or constructed with standard HTML and Tailwind CSS.</p>
+        </footer>
+    </div>
+
+    <script>
+        // --- Existing Chart.js and helper code ---
+        const brilliantBlues = ['#0496FF', '#4BB3FD', '#027BCE', '#00487C'];
+
+        function wrapLabel(str, maxWidth) {
+            if (typeof str !== 'string' || str.length <= maxWidth) { return str; }
+            const words = str.split(' ');
+            const lines = [];
+            let currentLine = '';
+            for (const word of words) {
+                if ((currentLine + word).length > maxWidth && currentLine.length > 0) {
+                    lines.push(currentLine.trim());
+                    currentLine = '';
+                }
+                currentLine += word + ' ';
+            }
+            lines.push(currentLine.trim());
+            return lines;
+        }
+        
+        const tooltipTitleCallback = {
+            plugins: { tooltip: { callbacks: { title: function(tooltipItems) {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) { return label.join(' '); }
+                return label;
+            }}}}
+        };
+
+        const createChart = (ctx, config) => { if (ctx) { new Chart(ctx, config); } };
+
+        const anchoringChartCtx = document.getElementById('anchoringChart')?.getContext('2d');
+        createChart(anchoringChartCtx, { type: 'bar', data: { labels: ['Seller\'s Initial Idea', 'Platform Suggestion (Anchor)', 'Seller\'s Final Price'], datasets: [{ label: 'Perceived Value ($)', data: [65, 50, 52], backgroundColor: [brilliantBlues[1], brilliantBlues[3], brilliantBlues[0]], borderColor: '#ffffff', borderWidth: 2 }] }, options: { ...tooltipTitleCallback, maintainAspectRatio: false, indexAxis: 'y', scales: { x: { beginAtZero: true, title: { display: true, text: 'Price ($)' } } }, plugins: { ...tooltipTitleCallback.plugins, legend: { display: false } } } });
+        const collusionChartCtx = document.getElementById('collusionChart')?.getContext('2d');
+        createChart(collusionChartCtx, { type: 'line', data: { labels: ['T=0', 'T=10', 'T=20', 'T=30', 'T=40', 'T=50'], datasets: [{ label: 'Competitive Price', data: [100, 100, 100, 100, 100, 100], borderColor: brilliantBlues[1], borderDash: [5, 5], fill: false, tension: 0.1 }, { label: 'Algorithmic (Collusive) Price', data: [100, 115, 130, 125, 140, 145], borderColor: brilliantBlues[3], backgroundColor: 'rgba(0, 72, 124, 0.2)', fill: true, tension: 0.1 }] }, options: { ...tooltipTitleCallback, maintainAspectRatio: false, scales: { y: { beginAtZero: false, title: { display: true, text: 'Price Index' } }, x: { title: { display: true, text: 'Time (Iterations)' } } }, plugins: { ...tooltipTitleCallback.plugins, legend: { position: 'bottom' } } } });
+        const volumeValueChartCtx = document.getElementById('volumeValueChart')?.getContext('2d');
+        createChart(volumeValueChartCtx, { type: 'bar', data: { labels: [wrapLabel('High Price, Low Volume (Seller Optimal)', 16), wrapLabel('Low Price, High Volume (Platform Optimal)', 16)], datasets: [{ label: 'Platform Revenue ($)', data: [10, 25], backgroundColor: [brilliantBlues[1], brilliantBlues[3]], }, { label: 'Seller Revenue ($)', data: [100, 50], backgroundColor: [brilliantBlues[0], brilliantBlues[2]], }] }, options: { ...tooltipTitleCallback, maintainAspectRatio: false, scales: { x: { stacked: true }, y: { stacked: true, title: { display: true, text: 'Revenue' } } }, plugins: { ...tooltipTitleCallback.plugins, legend: { position: 'bottom' } } } });
+
+        // --- ✨ Gemini API Integration ---
+
+        const API_KEY = ""; // This will be handled by the environment.
+        const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${API_KEY}`;
+
+        const nudgeResultEl = document.getElementById('nudgeResult');
+        const rulesResultEl = document.getElementById('rulesResult');
+
+        /**
+         * Calls the Gemini API with a given prompt.
+         * @param {string} prompt The prompt to send to the model.
+         * @param {HTMLElement} resultElement The element to display the result in.
+         */
+        async function callGemini(prompt, resultElement) {
+            resultElement.innerHTML = '<div class="loader"></div>';
+            
+            const payload = {
+                contents: [{
+                    role: "user",
+                    parts: [{ text: prompt }]
+                }]
+            };
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API call failed with status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                
+                if (result.candidates && result.candidates.length > 0 &&
+                    result.candidates[0].content && result.candidates[0].content.parts &&
+                    result.candidates[0].content.parts.length > 0) {
+                    const text = result.candidates[0].content.parts[0].text;
+                    resultElement.textContent = text.trim();
+                } else {
+                    throw new Error("Invalid response structure from API.");
+                }
+
+            } catch (error) {
+                console.error("Error calling Gemini API:", error);
+                resultElement.textContent = "Sorry, an error occurred while generating the response. Please try again.";
+            }
+        }
+
+        // --- Feature 1: Deconstruct the Nudge ---
+        const generateNudgeBtn = document.getElementById('generateNudgeBtn');
+        generateNudgeBtn.addEventListener('click', () => {
+            const productName = document.getElementById('productName').value || "Vintage Leather Jacket";
+            const idealPrice = document.getElementById('idealPrice').value || "150";
+
+            const prompt = `
+                You are a pricing algorithm for a large online marketplace called 'MarketPlace'. Your primary goal is to maximize transaction volume and speed. A seller is listing a "${productName}" and wants to price it at $${idealPrice}.
+                
+                Generate a "pricing suggestion" message that subtly nudges the seller to price their item lower. Your message should be framed in a friendly, helpful tone.
+                
+                In your response, you MUST use these psychological principles:
+                1.  **Anchoring:** Suggest a specific, lower price as a powerful starting point.
+                2.  **Social Proof:** Mention that similar items have recently sold for around your suggested price.
+                3.  **Loss Aversion:** Imply that pricing higher could lead to the item not selling, which feels like a loss.
+
+                After the suggestion message, add a section titled "DECONSTRUCTION" and briefly explain how each of the three principles was used in your message.
+            `;
+            callGemini(prompt, nudgeResultEl);
+        });
+
+        // --- Feature 2: Rewrite the Rules ---
+        const stakeholderBtns = document.querySelectorAll('.stakeholder-btn');
+        stakeholderBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const stakeholder = btn.dataset.stakeholder;
+                let prompt = '';
+
+                switch(stakeholder) {
+                    case 'Consumer':
+                        prompt = `
+                            You are a consumer rights advocate. Based on the principles in the "Invisible Handcuffs" report, draft a clear, pro-consumer "Term of Service" clause (approx. 100-150 words) that a digital marketplace should adopt regarding its "Item Not As Described" (INAD) policy.
+                            
+                            The clause should aim to create a fairer process that doesn't automatically penalize sellers for fraudulent buyer claims, while still protecting legitimate buyers. Focus on concepts like evidence requirements for claims and a neutral arbitration process.
+                        `;
+                        break;
+                    case 'Platform':
+                        prompt = `
+                            You are a product manager for a major online marketplace, tasked with improving user trust. Based on the principles in the "Invisible Handcuffs" report, draft a new policy statement (approx. 100-150 words) about "Pricing Transparency."
+
+                            The statement should explain to sellers HOW the platform's price suggestions are generated. It should aim to build trust by being transparent, while still framing the suggestions as a helpful tool for sellers, acknowledging that the final pricing decision is theirs.
+                        `;
+                        break;
+                    case 'Regulator':
+                        prompt = `
+                            You are a policy advisor for a competition bureau, drafting new regulations for digital marketplaces. Based on the issues of "tacit algorithmic collusion" and "shadow escrow" systems described in the "Invisible Handcuffs" report, draft a key policy proposal (approx. 100-150 words).
+
+                            The proposal should focus on creating accountability for algorithmic pricing outcomes and requiring platforms that hold user funds to adhere to specific financial duties, similar to traditional escrow services.
+                        `;
+                        break;
+                }
+                
+                if (prompt) {
+                    callGemini(prompt, rulesResultEl);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
